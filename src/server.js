@@ -32,6 +32,6 @@ app.use('/api/users', userRoutes);
 app.use('/api/owner', ownerRoutes);
 app.use('/api/admin', adminRoutes);
 
-app.listen(env.APP_PORT, env.APP_HOST, () => {
-  console.log(`Server running on port ${env.APP_PORT}`)
+app.listen(env.APP_PORT, () => {
+  console.log(`Server running on port http://${env.APP_HOST}:${env.APP_PORT}`)
 })
