@@ -1,0 +1,54 @@
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0"><i class="bi bi-plus-circle"></i> Thêm xe mới</h4>
+                </div>
+                <div class="card-body">
+                    <form action="/cars/create" method="POST">
+                        <div class="mb-3">
+                            <label for="name" class="form-label">Tên xe <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="name" name="name" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="brand" class="form-label">Hãng xe <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="brand" name="brand" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="pricePerDay" class="form-label">Giá mỗi ngày (VND) <span class="text-danger">*</span></label>
+                            <input type="number" class="form-control" id="pricePerDay" name="pricePerDay" 
+                                   min="0" step="1000" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="status" class="form-label">Trạng thái</label>
+                            <select class="form-select" id="status" name="status">
+                                <option value="available" selected>Có sẵn</option>
+                                <option value="booked">Đã đặt</option>
+                                <option value="maintenance">Bảo trì</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="owner" class="form-label">Chủ xe (ID)</label>
+                            <input type="text" class="form-control" id="owner" name="owner" 
+                                   placeholder="Nhập ID của chủ xe (nếu có)">
+                        </div>
+
+                        <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                            <a href="/cars" class="btn btn-secondary">
+                                <i class="bi bi-x-circle"></i> Hủy
+                            </a>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="bi bi-check-circle"></i> Thêm xe
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

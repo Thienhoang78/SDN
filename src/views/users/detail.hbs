@@ -1,0 +1,49 @@
+<div class="container">
+    <div class="row">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header bg-info text-white">
+                    <h4 class="mb-0"><i class="bi bi-person"></i> Chi tiết Người dùng</h4>
+                </div>
+                <div class="card-body">
+                    <dl class="row">
+                        <dt class="col-sm-3">ID:</dt>
+                        <dd class="col-sm-9">{{user._id}}</dd>
+
+                        <dt class="col-sm-3">Tên:</dt>
+                        <dd class="col-sm-9">{{user.name}}</dd>
+
+                        <dt class="col-sm-3">Email:</dt>
+                        <dd class="col-sm-9">{{user.email}}</dd>
+
+                        <dt class="col-sm-3">Số điện thoại:</dt>
+                        <dd class="col-sm-9">{{user.phone}}</dd>
+
+                        <dt class="col-sm-3">Vai trò:</dt>
+                        <dd class="col-sm-9">
+                            {{#if (eq user.role "admin")}}
+                                <span class="badge bg-danger">Admin</span>
+                            {{else}}
+                                <span class="badge bg-primary">Khách hàng</span>
+                            {{/if}}
+                        </dd>
+
+                        <dt class="col-sm-3">Ngày tạo:</dt>
+                        <dd class="col-sm-9">{{formatDate user.createdAt}}</dd>
+                    </dl>
+                </div>
+                <div class="card-footer">
+                    <a href="/users" class="btn btn-secondary">
+                        <i class="bi bi-arrow-left"></i> Quay lại
+                    </a>
+                    <a href="/users/{{user._id}}/edit" class="btn btn-warning">
+                        <i class="bi bi-pencil"></i> Chỉnh sửa
+                    </a>
+                    <a href="/users/{{user._id}}/bookings" class="btn btn-info">
+                        <i class="bi bi-calendar-check"></i> Xem đặt xe
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

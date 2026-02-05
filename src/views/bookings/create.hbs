@@ -1,0 +1,65 @@
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0"><i class="bi bi-calendar-plus"></i> Đặt xe mới</h4>
+                </div>
+                <div class="card-body">
+                    <form action="/bookings/create" method="POST">
+                        <div class="mb-3">
+                            <label for="user" class="form-label">Người dùng (ID) <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="user" name="user" 
+                                   value="{{carId}}" required placeholder="Nhập ID người dùng">
+                            <small class="form-text text-muted">Hoặc chọn từ danh sách người dùng</small>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="car" class="form-label">Xe <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="car" name="car" 
+                                   value="{{carId}}" required placeholder="Nhập ID xe">
+                            <small class="form-text text-muted">
+                                <a href="/cars" target="_blank">Xem danh sách xe</a> hoặc 
+                                <a href="/cars/available" target="_blank">Tìm xe có sẵn</a>
+                            </small>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="startDate" class="form-label">Ngày bắt đầu <span class="text-danger">*</span></label>
+                            <input type="date" class="form-control" id="startDate" name="startDate" 
+                                   value="{{startDate}}" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="endDate" class="form-label">Ngày kết thúc <span class="text-danger">*</span></label>
+                            <input type="date" class="form-control" id="endDate" name="endDate" 
+                                   value="{{endDate}}" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="status" class="form-label">Trạng thái</label>
+                            <select class="form-select" id="status" name="status">
+                                <option value="pending" selected>Chờ xác nhận</option>
+                                <option value="confirmed">Đã xác nhận</option>
+                                <option value="cancelled">Đã hủy</option>
+                            </select>
+                        </div>
+
+                        <div class="alert alert-info">
+                            <i class="bi bi-info-circle"></i> Giá sẽ được tính tự động dựa trên số ngày và giá mỗi ngày của xe.
+                        </div>
+
+                        <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                            <a href="/bookings" class="btn btn-secondary">
+                                <i class="bi bi-x-circle"></i> Hủy
+                            </a>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="bi bi-check-circle"></i> Tạo đặt xe
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

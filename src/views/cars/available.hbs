@@ -1,0 +1,67 @@
+<div class="container">
+    <div class="row mb-4">
+        <div class="col-12">
+            <h2><i class="bi bi-search"></i> Tìm xe có sẵn</h2>
+        </div>
+    </div>
+
+    <div class="row mb-4">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-body">
+                    <form action="/cars/available" method="GET">
+                        <div class="row">
+                            <div class="col-md-5">
+                                <label for="startDate" class="form-label">Ngày bắt đầu</label>
+                                <input type="date" class="form-control" id="startDate" name="startDate" 
+                                       value="{{startDate}}" required>
+                            </div>
+                            <div class="col-md-5">
+                                <label for="endDate" class="form-label">Ngày kết thúc</label>
+                                <input type="date" class="form-control" id="endDate" name="endDate" 
+                                       value="{{endDate}}" required>
+                            </div>
+                            <div class="col-md-2 d-flex align-items-end">
+                                <button type="submit" class="btn btn-primary w-100">
+                                    <i class="bi bi-search"></i> Tìm
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {{#if cars}}
+    <div class="row g-4">
+        {{#each cars}}
+        <div class="col-md-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5 class="card-title">{{this.name}}</h5>
+                    <p class="card-text">
+                        <strong>Hãng:</strong> {{this.brand}}<br>
+                        <strong>Giá/ngày:</strong> {{formatCurrency this.pricePerDay}}<br>
+                        <span class="badge bg-success">Có sẵn</span>
+                    </p>
+                </div>
+                <div class="card-footer">
+                    <a href="/cars/{{this._id}}" class="btn btn-sm btn-info btn-action">
+                        <i class="bi bi-eye"></i> Chi tiết
+                    </a>
+                    <a href="/bookings/create?carId={{this._id}}&startDate={{../startDate}}&endDate={{../endDate}}" 
+                       class="btn btn-sm btn-success btn-action">
+                        <i class="bi bi-calendar-plus"></i> Đặt ngay
+                    </a>
+                </div>
+            </div>
+        </div>
+        {{/each}}
+    </div>
+    {{else}}
+    <div class="alert alert-warning">
+        <i class="bi bi-exclamation-triangle"></i> Không tìm thấy xe nào có sẵn trong khoảng thời gian này.
+    </div>
+    {{/if}}
+</div>

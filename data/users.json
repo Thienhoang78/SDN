@@ -1,0 +1,80 @@
+[
+  {
+    "name": "Nguyễn Văn An",
+    "email": "nguyenvanan@example.com",
+    "phone": "0901234567",
+    "role": "customer"
+  },
+  {
+    "name": "Trần Thị Bình",
+    "email": "tranthibinh@example.com",
+    "phone": "0902345678",
+    "role": "customer"
+  },
+  {
+    "name": "Lê Văn Cường",
+    "email": "levancuong@example.com",
+    "phone": "0903456789",
+    "role": "customer"
+  },
+  {
+    "name": "Phạm Thị Dung",
+    "email": "phamthidung@example.com",
+    "phone": "0904567890",
+    "role": "customer"
+  },
+  {
+    "name": "Hoàng Văn Em",
+    "email": "hoangvanem@example.com",
+    "phone": "0905678901",
+    "role": "customer"
+  },
+  {
+    "name": "Vũ Thị Phương",
+    "email": "vuthiphuong@example.com",
+    "phone": "0906789012",
+    "role": "customer"
+  },
+  {
+    "name": "Đỗ Văn Giang",
+    "email": "dovangiang@example.com",
+    "phone": "0907890123",
+    "role": "customer"
+  },
+  {
+    "name": "Bùi Thị Hoa",
+    "email": "buithihoa@example.com",
+    "phone": "0908901234",
+    "role": "customer"
+  },
+  {
+    "name": "Nguyễn Văn Hùng",
+    "email": "nguyenvanhung@example.com",
+    "phone": "0909012345",
+    "role": "customer"
+  },
+  {
+    "name": "Trần Văn Khoa",
+    "email": "tranvankhoa@example.com",
+    "phone": "0910123456",
+    "role": "customer"
+  },
+  {
+    "name": "Admin System",
+    "email": "admin@carrental.com",
+    "phone": "0911111111",
+    "role": "admin"
+  },
+  {
+    "name": "Chủ xe Nguyễn",
+    "email": "chuxe1@example.com",
+    "phone": "0912222222",
+    "role": "customer"
+  },
+  {
+    "name": "Chủ xe Trần",
+    "email": "chuxe2@example.com",
+    "phone": "0913333333",
+    "role": "customer"
+  }
+]

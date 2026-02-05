@@ -1,0 +1,60 @@
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header bg-warning text-dark">
+                    <h4 class="mb-0"><i class="bi bi-pencil"></i> Chỉnh sửa đặt xe</h4>
+                </div>
+                <div class="card-body">
+                    <form action="/bookings/{{booking._id}}/edit" method="POST">
+                        <div class="mb-3">
+                            <label class="form-label">Người dùng</label>
+                            <input type="text" class="form-control" value="{{#if booking.user.name}}{{booking.user.name}}{{else}}{{#if booking.user}}{{booking.user}}{{else}}N/A{{/if}}{{/if}}" disabled>
+                            <input type="hidden" name="user" value="{{#if booking.user._id}}{{booking.user._id}}{{else}}{{booking.user}}{{/if}}">
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Xe</label>
+                            <input type="text" class="form-control" value="{{#if booking.car.name}}{{booking.car.name}}{{else}}{{#if booking.car}}{{booking.car}}{{else}}N/A{{/if}}{{/if}}" disabled>
+                            <input type="hidden" name="car" value="{{#if booking.car._id}}{{booking.car._id}}{{else}}{{booking.car}}{{/if}}">
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="startDate" class="form-label">Ngày bắt đầu <span class="text-danger">*</span></label>
+                            <input type="date" class="form-control" id="startDate" name="startDate" 
+                                   value="{{#if booking.startDate}}{{formatDate booking.startDate 'YYYY-MM-DD'}}{{/if}}" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="endDate" class="form-label">Ngày kết thúc <span class="text-danger">*</span></label>
+                            <input type="date" class="form-control" id="endDate" name="endDate" 
+                                   value="{{#if booking.endDate}}{{formatDate booking.endDate 'YYYY-MM-DD'}}{{/if}}" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="status" class="form-label">Trạng thái</label>
+                            <select class="form-select" id="status" name="status">
+                                <option value="pending" {{#if (eq booking.status "pending")}}selected{{/if}}>Chờ xác nhận</option>
+                                <option value="confirmed" {{#if (eq booking.status "confirmed")}}selected{{/if}}>Đã xác nhận</option>
+                                <option value="cancelled" {{#if (eq booking.status "cancelled")}}selected{{/if}}>Đã hủy</option>
+                            </select>
+                        </div>
+
+                        <div class="alert alert-info">
+                            <i class="bi bi-info-circle"></i> Tổng giá hiện tại: <strong>{{formatCurrency booking.totalPrice}}</strong>
+                        </div>
+
+                        <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                            <a href="/bookings/{{booking._id}}" class="btn btn-secondary">
+                                <i class="bi bi-x-circle"></i> Hủy
+                            </a>
+                            <button type="submit" class="btn btn-warning">
+                                <i class="bi bi-check-circle"></i> Cập nhật
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

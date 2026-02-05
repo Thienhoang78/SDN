@@ -1,0 +1,72 @@
+<div class="container">
+    <div class="row">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header bg-info text-white">
+                    <h4 class="mb-0"><i class="bi bi-info-circle"></i> Chi tiết Đặt xe</h4>
+                </div>
+                <div class="card-body">
+                    <dl class="row">
+                        <dt class="col-sm-4">ID:</dt>
+                        <dd class="col-sm-8">{{booking._id}}</dd>
+
+                        <dt class="col-sm-4">Người dùng:</dt>
+                        <dd class="col-sm-8">
+                            {{#if booking.user}}
+                                {{booking.user.name}} ({{booking.user.email}})
+                            {{else}}
+                                {{booking.user}}
+                            {{/if}}
+                        </dd>
+
+                        <dt class="col-sm-4">Xe:</dt>
+                        <dd class="col-sm-8">
+                            {{#if booking.car}}
+                                <a href="/cars/{{booking.car._id}}">{{booking.car.name}} - {{booking.car.brand}}</a>
+                            {{else}}
+                                {{booking.car}}
+                            {{/if}}
+                        </dd>
+
+                        <dt class="col-sm-4">Ngày bắt đầu:</dt>
+                        <dd class="col-sm-8">{{formatDate booking.startDate}}</dd>
+
+                        <dt class="col-sm-4">Ngày kết thúc:</dt>
+                        <dd class="col-sm-8">{{formatDate booking.endDate}}</dd>
+
+                        <dt class="col-sm-4">Tổng giá:</dt>
+                        <dd class="col-sm-8"><strong>{{formatCurrency booking.totalPrice}}</strong></dd>
+
+                        <dt class="col-sm-4">Trạng thái:</dt>
+                        <dd class="col-sm-8">
+                            {{#if (eq booking.status "pending")}}
+                                <span class="badge bg-warning">Chờ xác nhận</span>
+                            {{else if (eq booking.status "confirmed")}}
+                                <span class="badge bg-success">Đã xác nhận</span>
+                            {{else}}
+                                <span class="badge bg-danger">Đã hủy</span>
+                            {{/if}}
+                        </dd>
+
+                        <dt class="col-sm-4">Ngày tạo:</dt>
+                        <dd class="col-sm-8">{{formatDate booking.createdAt}}</dd>
+                    </dl>
+                </div>
+                <div class="card-footer">
+                    <a href="/bookings" class="btn btn-secondary">
+                        <i class="bi bi-arrow-left"></i> Quay lại
+                    </a>
+                    <a href="/bookings/{{booking._id}}/edit" class="btn btn-warning">
+                        <i class="bi bi-pencil"></i> Chỉnh sửa
+                    </a>
+                    <form action="/bookings/{{booking._id}}/delete" method="POST" style="display: inline;" 
+                          onsubmit="return confirm('Bạn có chắc muốn xóa đặt xe này?');">
+                        <button type="submit" class="btn btn-danger">
+                            <i class="bi bi-trash"></i> Xóa
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

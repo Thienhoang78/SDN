@@ -1,0 +1,56 @@
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header bg-warning text-dark">
+                    <h4 class="mb-0"><i class="bi bi-pencil"></i> Chỉnh sửa xe</h4>
+                </div>
+                <div class="card-body">
+                    <form action="/cars/{{car._id}}/edit" method="POST">
+                        <div class="mb-3">
+                            <label for="name" class="form-label">Tên xe <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="name" name="name" 
+                                   value="{{car.name}}" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="brand" class="form-label">Hãng xe <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="brand" name="brand" 
+                                   value="{{car.brand}}" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="pricePerDay" class="form-label">Giá mỗi ngày (VND) <span class="text-danger">*</span></label>
+                            <input type="number" class="form-control" id="pricePerDay" name="pricePerDay" 
+                                   value="{{car.pricePerDay}}" min="0" step="1000" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="status" class="form-label">Trạng thái</label>
+                            <select class="form-select" id="status" name="status">
+                                <option value="available" {{#if (eq car.status "available")}}selected{{/if}}>Có sẵn</option>
+                                <option value="booked" {{#if (eq car.status "booked")}}selected{{/if}}>Đã đặt</option>
+                                <option value="maintenance" {{#if (eq car.status "maintenance")}}selected{{/if}}>Bảo trì</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="owner" class="form-label">Chủ xe (ID)</label>
+                            <input type="text" class="form-control" id="owner" name="owner" 
+                                   value="{{car.owner}}" placeholder="Nhập ID của chủ xe (nếu có)">
+                        </div>
+
+                        <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                            <a href="/cars/{{car._id}}" class="btn btn-secondary">
+                                <i class="bi bi-x-circle"></i> Hủy
+                            </a>
+                            <button type="submit" class="btn btn-warning">
+                                <i class="bi bi-check-circle"></i> Cập nhật
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
